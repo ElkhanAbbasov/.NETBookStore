@@ -12,7 +12,6 @@ This is a shared checklist board. Move a task from **To do** to **In progress** 
 
 - [ ] **B01 — Book model:** identifier, `Name` (string), `NumberOfPages` (nullable short), `PublishDate` (DateTime), `Price` (decimal), `IsTopSeller` (bool), and `AuthorId` (int).
 - [ ] **B02 — Author model:** identifier, `FirstName` (string), and `LastName` (string).
-- [ ] **B03 — Genre model:** identifier and `Name` (string).
 - [ ] **B04 — BookGenre model:** `BookId` and `GenreId`, with a composite key to prevent duplicate assignments.
 - [ ] **B05 — Relationships:** one author to many books; many books to many genres through `BookGenre`, with navigation properties and foreign keys.
 - [ ] **B06 — Database setup:** configure the EF Core context, SQLite connection, dependency injection, and initial migrations/schema.
@@ -28,7 +27,9 @@ This is a shared checklist board. Move a task from **To do** to **In progress** 
 
 ### In progress
 
-No tasks claimed yet. Move your task here using this format:
+- [ ] **B03 — Genre model** — @ElkhanAbbasov — branch: `feature/core-services-and-genre`. Base class and entity skeleton added; `Name` still needs implementation.
+
+Move your task here using this format:
 
 ```markdown
 - [ ] **Bxx — Task title** — @your-username — branch: `feature/task-name` — PR: #number
