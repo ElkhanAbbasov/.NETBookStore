@@ -79,6 +79,9 @@ You are working in https://github.com/ElkhanAbbasov/dotNETBookStore.
 Follow these rules for every implementation, bug fix, or documentation change:
 
 1. Read README.md and any applicable AGENTS.md instructions.
+   Review the Books task board, compare it with the actual code and latest main,
+   and check open PRs before deciding what is done or still missing. Do not redo
+   completed work or duplicate a task another collaborator has already claimed.
 2. Check the working tree before starting. Preserve existing uncommitted work.
 3. Start each new task on a NEW branch created from the latest origin/main:
    git fetch origin
@@ -92,6 +95,15 @@ Follow these rules for every implementation, bug fix, or documentation change:
 
 4. Implement the requested change, run relevant checks, and review your diff.
    Do not commit secrets, build output, or unrelated changes.
+   Keep the README task board accurate as part of your change:
+   - Move your task to In progress with your username and branch/PR link.
+   - Check every requirement of that task against the code and relevant checks.
+   - Keep incomplete or unverified tasks unchecked and describe what remains.
+   - While your PR is open, record completed implementation as awaiting merge;
+     do not mark it Done yet. After the owner merges it, reconcile the board
+     through a follow-up PR if needed and tick [x] only for verified work on main.
+   - Correct stale checklist entries when you have code or verification evidence;
+     never tick tasks merely because a file exists or a commit was pushed.
 5. Stage only files belonging to your task, commit with a descriptive message,
    and push:
    git add <changed-files>
@@ -102,6 +114,7 @@ Follow these rules for every implementation, bug fix, or documentation change:
    - What changed and why.
    - How you verified it.
    - Any known limitations.
+   - Task IDs addressed, verification results, and remaining work from the board.
 
 7. Request review from @ElkhanAbbasov. If GitHub does not allow a formal review
    request, mention the owner in your final report.
@@ -110,5 +123,5 @@ Follow these rules for every implementation, bug fix, or documentation change:
 9. Never push directly to main, force-push main, merge a PR, or change repository
    protections. Only @ElkhanAbbasov may merge.
 10. Finish by reporting the PR URL and verification results. Leave the PR open
-    for the owner.
+    for the owner. Summarize what is done, what awaits merge, and what is left.
 ```
