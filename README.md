@@ -2,6 +2,47 @@
 
 ![Project entity relationship diagram](Pic.jpeg)
 
+## Books task board
+
+Our assignment is the **BOOKS** section of the diagram: `Book`, `Author`, `Genre`, and `BookGenre`. The professor handles the **USERS** section; it is outside this team's implementation scope. The other diagram sections are not part of our Books work.
+
+This is a shared checklist board. Move a task from **To do** to **In progress** when you start it, add your GitHub username and branch/PR link, and move it to **Done** with `[x]` after it is merged into `main` and verified. Update this board in your task PR. Uncommitted local work does not count as done.
+
+### To do
+
+- [ ] **B01 — Book model:** identifier, `Name` (string), `NumberOfPages` (nullable short), `PublishDate` (DateTime), `Price` (decimal), `IsTopSeller` (bool), and `AuthorId` (int).
+- [ ] **B02 — Author model:** identifier, `FirstName` (string), and `LastName` (string).
+- [ ] **B03 — Genre model:** identifier and `Name` (string).
+- [ ] **B04 — BookGenre model:** `BookId` and `GenreId`, with a composite key to prevent duplicate assignments.
+- [ ] **B05 — Relationships:** one author to many books; many books to many genres through `BookGenre`, with navigation properties and foreign keys.
+- [ ] **B06 — Database setup:** configure the EF Core context, SQLite connection, dependency injection, and initial migrations/schema.
+- [ ] **B07 — Validation:** required fields, appropriate text limits, positive page count when supplied, and non-negative prices; show validation messages in forms.
+- [ ] **B08 — Authors CRUD:** list, details, create, edit, and delete pages/actions, including handling authors referenced by books.
+- [ ] **B09 — Genres CRUD:** list, details, create, edit, and delete pages/actions, including handling genres assigned to books.
+- [ ] **B10 — Books list and details:** display book fields, author names, and assigned genres.
+- [ ] **B11 — Create and edit books:** author selection, multiple genre selection, and correct saving of genre assignments.
+- [ ] **B12 — Delete books:** confirmation and removal of related `BookGenre` entries without deleting authors or genres.
+- [ ] **B13 — Navigation:** links to Books, Authors, and Genres in the application layout.
+- [ ] **B14 — Verify the Books flow:** create/edit/delete records, test validation and relationships, and confirm data persists after restarting the app.
+- [ ] **B15 — Setup documentation:** document database initialization and how collaborators can run the application.
+
+### In progress
+
+No tasks claimed yet. Move your task here using this format:
+
+```markdown
+- [ ] **Bxx — Task title** — @your-username — branch: `feature/task-name` — PR: #number
+```
+
+### Done
+
+- [x] Solution and project scaffold (`BookstoreMVC`, `APP`, and `CORE`).
+- [x] Assignment diagram included in the README.
+- [x] Collaboration workflow and coding-agent instructions documented.
+- [x] `main` protected with pull requests and owner-only merges.
+
+Implementation tasks above are the team's starting checklist based on the Books diagram. Adjust them if the professor provides additional requirements.
+
 ## Collaboration workflow
 
 Every implementation, bug fix, or documentation change must start on a **new branch** created from the latest `main`. Use a separate branch for each task, and do not reuse branches from completed pull requests.
