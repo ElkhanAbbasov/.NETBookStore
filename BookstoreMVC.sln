@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35825.156 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookstoreMVC", "BookstoreMVC\BookstoreMVC.csproj", "{40FB0A6B-B12C-4966-9778-A54AC7C81A6E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CORE", "CORE\CORE.csproj", "{D4849FBC-CFFA-41A3-966D-08D893738D30}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "APP", "APP\APP.csproj", "{1F70F079-D69E-4EC9-9CC9-51069B0EA225}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{40FB0A6B-B12C-4966-9778-A54AC7C81A6E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{40FB0A6B-B12C-4966-9778-A54AC7C81A6E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{40FB0A6B-B12C-4966-9778-A54AC7C81A6E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{40FB0A6B-B12C-4966-9778-A54AC7C81A6E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D4849FBC-CFFA-41A3-966D-08D893738D30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D4849FBC-CFFA-41A3-966D-08D893738D30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D4849FBC-CFFA-41A3-966D-08D893738D30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D4849FBC-CFFA-41A3-966D-08D893738D30}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1F70F079-D69E-4EC9-9CC9-51069B0EA225}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1F70F079-D69E-4EC9-9CC9-51069B0EA225}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1F70F079-D69E-4EC9-9CC9-51069B0EA225}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1F70F079-D69E-4EC9-9CC9-51069B0EA225}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {180E6AF4-3811-4CCC-A90E-9FE16D2E038D}
+	EndGlobalSection
+EndGlobal

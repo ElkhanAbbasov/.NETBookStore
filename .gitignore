@@ -1,0 +1,13 @@
+# Visual Studio local settings
+.vs/
+*.user
+*.suo
+
+# .NET build output
+**/bin/
+**/obj/
+
+# Local secrets
+.env
+.env.*
+!.env.example
