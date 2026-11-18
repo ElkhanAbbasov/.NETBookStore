@@ -10,7 +10,6 @@ This is a shared checklist board. Move a task from **To do** to **In progress** 
 
 ### To do
 
-- [ ] **B06 — Database setup:** configure the EF Core context, SQLite connection, dependency injection, and initial migrations/schema.
 - [ ] **B07 — Validation:** required fields, appropriate text limits, positive page count when supplied, and non-negative prices; show validation messages in forms.
 - [ ] **B08 — Authors CRUD:** list, details, create, edit, and delete pages/actions, including handling authors referenced by books.
 - [ ] **B09 — Genres CRUD:** list, details, create, edit, and delete pages/actions, including handling genres assigned to books.
@@ -23,6 +22,7 @@ This is a shared checklist board. Move a task from **To do** to **In progress** 
 
 ### In progress
 
+- [ ] **B06 — Database setup** — @ElkhanAbbasov — branch: `feature/database-context`. `Db` context and sets for Authors, Books, Genres, and BookGenres added; SQLite connection, dependency injection, migrations/schema, and database verification still pending.
 - [ ] **B01 — Book model** — @ElkhanAbbasov — branch: `feature/book-genre-models` — PR: #6. Diagram fields and navigation properties added; awaiting merge.
 - [ ] **B02 — Author model** — @ElkhanAbbasov — branch: `feature/book-genre-models` — PR: #6. Inherits `Record`; required first/last names with 25-character limits and `Books` navigation implemented; awaiting merge.
 - [ ] **B03 — Genre model** — @ElkhanAbbasov — branch: `feature/book-genre-models` — PR: #6. Required `Name` with a 25-character limit and `BookGenres` navigation added; awaiting merge.
