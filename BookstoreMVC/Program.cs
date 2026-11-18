@@ -1,7 +1,18 @@
+using APP.Domain;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Register the application's DbContext dependency injection by sending Db instances
+// to the injected service class constructors' DbContext or Db parameter, using SQLite
+// with the connection string from appsettings.json.
+builder.Services.AddDbContext<DbContext, Db>(
+    options => options.UseSqlite(
+        builder.Configuration.GetConnectionString(nameof(Db))));
+// nameof(Db) = "Db" which is the class name.
 
 var app = builder.Build();
 
