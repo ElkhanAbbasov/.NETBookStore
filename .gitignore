@@ -11,3 +11,7 @@
 .env
 .env.*
 !.env.example
+
+# Generated local SQLite database and sidecar files
+DB.db
+DB.db-*

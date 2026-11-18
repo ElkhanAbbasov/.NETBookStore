@@ -22,7 +22,7 @@ This is a shared checklist board. Move a task from **To do** to **In progress** 
 
 ### In progress
 
-- [ ] **B06 — Database setup** — @ElkhanAbbasov — branch: `feature/database-context`. `Db` context and sets for Authors, Books, Genres, and BookGenres added; SQLite connection, dependency injection, migrations/schema, and database verification still pending.
+- [ ] **B06 — Database setup** — @ElkhanAbbasov — branch: `feature/database-context` — PR: #7. Context, SQLite connection, dependency injection, design-time factory, seed routine, and initial migration added; awaiting merge and runtime database verification. Local `DB.db` files are generated and excluded from Git.
 - [ ] **B01 — Book model** — @ElkhanAbbasov — branch: `feature/book-genre-models` — PR: #6. Diagram fields and navigation properties added; awaiting merge.
 - [ ] **B02 — Author model** — @ElkhanAbbasov — branch: `feature/book-genre-models` — PR: #6. Inherits `Record`; required first/last names with 25-character limits and `Books` navigation implemented; awaiting merge.
 - [ ] **B03 — Genre model** — @ElkhanAbbasov — branch: `feature/book-genre-models` — PR: #6. Required `Name` with a 25-character limit and `BookGenres` navigation added; awaiting merge.
