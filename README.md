@@ -10,7 +10,6 @@ This is a shared checklist board. Move a task from **To do** to **In progress** 
 
 ### To do
 
-- [ ] **B02 — Author model (build blocker):** implement `Author : Record` with `FirstName` (string), `LastName` (string), and a `Books` navigation collection. `Book.Author` already references this missing class; the current model branch does not compile until it is implemented.
 - [ ] **B06 — Database setup:** configure the EF Core context, SQLite connection, dependency injection, and initial migrations/schema.
 - [ ] **B07 — Validation:** required fields, appropriate text limits, positive page count when supplied, and non-negative prices; show validation messages in forms.
 - [ ] **B08 — Authors CRUD:** list, details, create, edit, and delete pages/actions, including handling authors referenced by books.
@@ -24,10 +23,11 @@ This is a shared checklist board. Move a task from **To do** to **In progress** 
 
 ### In progress
 
-- [ ] **B01 — Book model** — @ElkhanAbbasov — branch: `feature/book-genre-models`. Diagram fields and navigation properties added; blocked by missing `Author`, awaiting verification and merge.
-- [ ] **B03 — Genre model** — @ElkhanAbbasov — branch: `feature/book-genre-models`. Required `Name` with a 25-character limit and `BookGenres` navigation added; awaiting a passing build and merge.
+- [ ] **B01 — Book model** — @ElkhanAbbasov — branch: `feature/book-genre-models` — PR: #6. Diagram fields and navigation properties added; awaiting merge.
+- [ ] **B02 — Author model** — @ElkhanAbbasov — branch: `feature/book-genre-models` — PR: #6. Inherits `Record`; required first/last names with 25-character limits and `Books` navigation implemented; awaiting merge.
+- [ ] **B03 — Genre model** — @ElkhanAbbasov — branch: `feature/book-genre-models` — PR: #6. Required `Name` with a 25-character limit and `BookGenres` navigation added; awaiting merge.
 - [ ] **B04 — BookGenre model** — @ElkhanAbbasov — branch: `feature/book-genre-models`. Join entity and navigation properties added; composite key or equivalent uniqueness configuration still pending.
-- [ ] **B05 — Relationships** — @ElkhanAbbasov — branch: `feature/book-genre-models`. Book/genre navigation added; Author implementation and EF Core configuration still pending.
+- [ ] **B05 — Relationships** — @ElkhanAbbasov — branch: `feature/book-genre-models`. Book, Author, and Genre navigation added; EF Core configuration and database verification still pending.
 
 Move your task here using this format:
 

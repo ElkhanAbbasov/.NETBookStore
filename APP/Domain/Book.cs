@@ -21,8 +21,6 @@ namespace APP.Domain
         // One-to-many relationship: Author -> Books
         public int AuthorId { get; set; }
 
-        // TODO: Implement Author : Record with FirstName, LastName, and Books.
-        // This navigation property requires the Author class before the build can pass.
         public Author Author { get; set; }
 
         // Many-to-many relationship: Books <-> Genres
