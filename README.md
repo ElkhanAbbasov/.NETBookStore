@@ -10,15 +10,15 @@ This is a shared checklist board. Move a task from **To do** to **In progress** 
 
 ### To do
 
-- [ ] **B10 — Books list and details:** display book fields, author names, and assigned genres.
-- [ ] **B11 — Create and edit books:** author selection, multiple genre selection, and correct saving of genre assignments.
-- [ ] **B12 — Delete books:** confirmation and removal of related `BookGenre` entries without deleting authors or genres.
 - [ ] **B13 — Navigation:** links to Books, Authors, and Genres in the application layout.
 - [ ] **B14 — Verify the Books flow:** create/edit/delete records, test validation and relationships, and confirm data persists after restarting the app.
 - [ ] **B15 — Setup documentation:** document database initialization and how collaborators can run the application.
 
 ### In progress
 
+- [ ] **B10 — Books list and details** — @ElkhanAbbasov — branch: `feature/book-service`. `BookService.Query` projects book fields, author names, sorted genre names, and formatted values; controller/pages, service registration, and runtime verification remain pending.
+- [ ] **B11 — Create and edit books** — @ElkhanAbbasov — branch: `feature/book-service`. Service request mapping, duplicate-name checks, and genre replacement implemented; selection UI, controller validation, and database verification remain pending.
+- [ ] **B12 — Delete books** — @ElkhanAbbasov — branch: `feature/book-service`. Service removes book-genre assignments and the book; confirmation UI and runtime verification that authors/genres remain intact are pending.
 - [ ] **B08 — Authors CRUD** — @ElkhanAbbasov — branch: `feature/author-service`. `AuthorService` adds ordered queries with book responses, edit mapping, trimmed names, duplicate-name checks, and deletion protection for authors with books. Controller/pages, service registration, and runtime database verification remain pending.
 - [ ] **B09 — Genres CRUD** — @ElkhanAbbasov — branch: `feature/genre-service`. `GenreService` implements query, edit, add, update, and delete operations with trimmed names and duplicate-name checks. Controller/pages, service registration, and runtime database verification remain pending. Deleting a genre currently cascades to its BookGenre assignments.
 - [ ] **B07 — Validation** — @ElkhanAbbasov — branch: `feature/author-request`. Book and Genre request annotations merged in PR #8. Author request adds required first/last names with 3–25-character limits. Price range 0–5 and at least one genre are validated; positive page-count validation and form validation messages remain pending. Author response model added; service mapping and UI integration still pending.
