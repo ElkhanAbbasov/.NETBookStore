@@ -10,7 +10,6 @@ This is a shared checklist board. Move a task from **To do** to **In progress** 
 
 ### To do
 
-- [ ] **B07 — Validation:** required fields, appropriate text limits, positive page count when supplied, and non-negative prices; show validation messages in forms.
 - [ ] **B08 — Authors CRUD:** list, details, create, edit, and delete pages/actions, including handling authors referenced by books.
 - [ ] **B09 — Genres CRUD:** list, details, create, edit, and delete pages/actions, including handling genres assigned to books.
 - [ ] **B10 — Books list and details:** display book fields, author names, and assigned genres.
@@ -22,6 +21,7 @@ This is a shared checklist board. Move a task from **To do** to **In progress** 
 
 ### In progress
 
+- [ ] **B07 — Validation** — @ElkhanAbbasov — branch: `feature/request-and-author-response-models`. Book and Genre request annotations added, including required fields, text limits, price range 0–5, and at least one genre; positive page-count validation and form validation messages remain pending. Author response model added; service mapping and UI integration still pending.
 - [ ] **B06 — Database setup** — @ElkhanAbbasov — branch: `feature/database-context` — PR: #7. Context, SQLite connection, dependency injection, design-time factory, seed routine, and initial migration added; awaiting merge and runtime database verification. Local `DB.db` files are generated and excluded from Git.
 - [ ] **B01 — Book model** — @ElkhanAbbasov — branch: `feature/book-genre-models` — PR: #6. Diagram fields and navigation properties added; awaiting merge.
 - [ ] **B02 — Author model** — @ElkhanAbbasov — branch: `feature/book-genre-models` — PR: #6. Inherits `Record`; required first/last names with 25-character limits and `Books` navigation implemented; awaiting merge.
