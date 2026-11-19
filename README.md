@@ -11,7 +11,6 @@ This is a shared checklist board. Move a task from **To do** to **In progress** 
 ### To do
 
 - [ ] **B08 — Authors CRUD:** list, details, create, edit, and delete pages/actions, including handling authors referenced by books.
-- [ ] **B09 — Genres CRUD:** list, details, create, edit, and delete pages/actions, including handling genres assigned to books.
 - [ ] **B10 — Books list and details:** display book fields, author names, and assigned genres.
 - [ ] **B11 — Create and edit books:** author selection, multiple genre selection, and correct saving of genre assignments.
 - [ ] **B12 — Delete books:** confirmation and removal of related `BookGenre` entries without deleting authors or genres.
@@ -21,6 +20,7 @@ This is a shared checklist board. Move a task from **To do** to **In progress** 
 
 ### In progress
 
+- [ ] **B09 — Genres CRUD** — @ElkhanAbbasov — branch: `feature/genre-service`. `GenreService` implements query, edit, add, update, and delete operations with trimmed names and duplicate-name checks. Controller/pages, service registration, and runtime database verification remain pending. Deleting a genre currently cascades to its BookGenre assignments.
 - [ ] **B07 — Validation** — @ElkhanAbbasov — branch: `feature/author-request`. Book and Genre request annotations merged in PR #8. Author request adds required first/last names with 3–25-character limits. Price range 0–5 and at least one genre are validated; positive page-count validation and form validation messages remain pending. Author response model added; service mapping and UI integration still pending.
 - [ ] **B06 — Database setup** — @ElkhanAbbasov — branch: `feature/database-context` — PR: #7. Context, SQLite connection, dependency injection, design-time factory, seed routine, and initial migration added; awaiting merge and runtime database verification. Local `DB.db` files are generated and excluded from Git.
 - [ ] **B01 — Book model** — @ElkhanAbbasov — branch: `feature/book-genre-models` — PR: #6. Diagram fields and navigation properties added; awaiting merge.
