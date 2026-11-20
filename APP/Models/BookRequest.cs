@@ -21,7 +21,7 @@ namespace APP.Models
         public DateTime? PublishDate { get; set; }
 
         [Required(ErrorMessage = "{0} is required!")]
-        [Range(typeof(decimal), "0", "5", ErrorMessage = "{0} must be between {1} and {2}!")]
+        [Range(typeof(decimal), "0", "100", ErrorMessage = "{0} must be between {1} and {2}!")]
         public decimal? Price { get; set; }
         public bool IsTopSeller { get; set; }
 
