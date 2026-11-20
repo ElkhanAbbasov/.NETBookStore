@@ -1,4 +1,7 @@
 using APP.Domain;
+using APP.Models;
+using APP.Services;
+using CORE.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,6 +16,10 @@ builder.Services.AddDbContext<DbContext, Db>(
     options => options.UseSqlite(
         builder.Configuration.GetConnectionString(nameof(Db))));
 // nameof(Db) = "Db" which is the class name.
+
+builder.Services.AddScoped<IService<AuthorRequest, AuthorResponse>, AuthorService>();
+builder.Services.AddScoped<IService<BookRequest, BookResponse>, BookService>();
+builder.Services.AddScoped<IService<GenreRequest, GenreResponse>, GenreService>();
 
 var app = builder.Build();
 

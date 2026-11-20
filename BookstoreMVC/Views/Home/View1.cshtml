@@ -1,0 +1,20 @@
+﻿@model string
+
+@* Display the model sent by HomeController *@
+<p>
+    @Model
+</p>
+
+@* Display extra data from ViewBag *@
+@if (ViewBag.Text is not null)
+{
+    <hr />
+    <p>@ViewBag.Text</p>
+}
+
+@* Display messages sent through TempData *@
+@if (TempData["Message"] is not null)
+{
+    <hr />
+    <p>@TempData["Message"]</p>
+}
