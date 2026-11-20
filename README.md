@@ -10,12 +10,12 @@ This is a shared checklist board. Move a task from **To do** to **In progress** 
 
 ### To do
 
-- [ ] **B13 — Navigation:** links to Books, Authors, and Genres in the application layout.
 - [ ] **B14 — Verify the Books flow:** create/edit/delete records, test validation and relationships, and confirm data persists after restarting the app.
 - [ ] **B15 — Setup documentation:** document database initialization and how collaborators can run the application.
 
 ### In progress
 
+- [ ] **B13 — Navigation** — @ElkhanAbbasov — branch: `feature/bookstore-navigation`. Genres, Authors, and Books links added to the shared layout. Authors and Books controllers/pages still need implementation; those links currently return 404. Runtime navigation verification remains pending.
 - [ ] **B10 — Books list and details** — @ElkhanAbbasov — branch: `feature/book-service`. `BookService.Query` projects book fields, author names, sorted genre names, and formatted values; controller/pages and runtime verification remain pending.
 - [ ] **B11 — Create and edit books** — @ElkhanAbbasov — branch: `feature/book-service`. Service request mapping, duplicate-name checks, and genre replacement implemented; selection UI, controller validation, and database verification remain pending.
 - [ ] **B12 — Delete books** — @ElkhanAbbasov — branch: `feature/book-service`. Service removes book-genre assignments and the book; confirmation UI and runtime verification that authors/genres remain intact are pending.
