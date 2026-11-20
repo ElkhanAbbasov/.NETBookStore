@@ -44,8 +44,7 @@ namespace APP.Services
                 AuthorId = b.AuthorId,
 
                 // Author information.
-                AuthorFullNameR =
-                    b.Author.FirstName + " " + b.Author.LastName,
+                AuthorFullNameR = b.Author.FirstName + " " + b.Author.LastName,
 
                 // Genre information.
                 GenreNamesR = string.Join(", ",
