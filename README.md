@@ -12,7 +12,6 @@ The Books, Authors, and Genres CRUD flows are implemented and were manually chec
 
 - [ ] **B04 — BookGenre uniqueness safeguard:** the join entity works with its inherited `Id` primary key, but a unique constraint on `(BookId, GenreId)` is not configured. The Books controller already removes duplicate genre IDs from form submissions.
 - [ ] **B07 — Page-count validation:** reject zero or negative `NumberOfPages` when supplied; the field is optional and currently has no positive-range annotation.
-- [ ] **B14 — Restart persistence check:** explicitly confirm that saved data remains after stopping and restarting the application. Manual CRUD completion was reported; a restart-specific result was not reported separately.
 
 ### In progress
 
@@ -33,7 +32,7 @@ No tasks currently claimed. To claim remaining work, move its unchecked item her
 - [x] **B11 — Create and edit books:** author selection, genre multiselect, validation, and save/update flow implemented; manually checked by the owner.
 - [x] **B12 — Delete books:** confirmation and service/controller deletion flow implemented; manually checked by the owner.
 - [x] **B13 — Navigation:** Genres, Authors, and Books links and destination controllers/views implemented.
-- [x] **B14 — Manual CRUD verification:** owner reports checking every CRUD flow. Restart persistence remains a separate check above.
+- [x] **B14 — CRUD and restart persistence verification:** @ElkhanAbbasov manually checked every CRUD flow and confirmed that saved data remains available after closing and reopening the application.
 - [x] **B15 — Setup documentation:** database initialization and run instructions provided below.
 - [x] Solution scaffold, assignment diagram, collaboration workflow, and coding-agent instructions included.
 
