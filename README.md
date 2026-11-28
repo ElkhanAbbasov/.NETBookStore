@@ -4,45 +4,63 @@
 
 ## Books task board
 
-Our assignment is the **BOOKS** section of the diagram: `Book`, `Author`, `Genre`, and `BookGenre`. The professor handles the **USERS** section; it is outside this team's implementation scope. The other diagram sections are not part of our Books work.
+Our assignment is the **BOOKS** section of the diagram: `Book`, `Author`, `Genre`, and `BookGenre`. The professor handles the **USERS** section; the other diagram sections are outside our scope.
 
-This is a shared checklist board. Move a task from **To do** to **In progress** when you start it, add your GitHub username and branch/PR link, and move it to **Done** with `[x]` after it is merged into `main` and verified. Update this board in your task PR. Uncommitted local work does not count as done.
+The Books, Authors, and Genres CRUD flows are implemented and were manually checked by **@ElkhanAbbasov**, as reported on **November 28, 2026**. The checklist below separates that confirmation from remaining planned safeguards and checks. A successful build alone does not verify runtime behavior.
 
 ### To do
 
-- [ ] **B14 — Verify the Books flow:** create/edit/delete records, test validation and relationships, and confirm data persists after restarting the app.
-- [ ] **B15 — Setup documentation:** document database initialization and how collaborators can run the application.
+- [ ] **B04 — BookGenre uniqueness safeguard:** the join entity works with its inherited `Id` primary key, but a unique constraint on `(BookId, GenreId)` is not configured. The Books controller already removes duplicate genre IDs from form submissions.
+- [ ] **B07 — Page-count validation:** reject zero or negative `NumberOfPages` when supplied; the field is optional and currently has no positive-range annotation.
 
 ### In progress
 
-- [ ] **B13 — Navigation** — @ElkhanAbbasov — branch: `feature/books-authors-crud`. Genres, Authors, and Books links now have controllers/pages. Runtime navigation verification remains pending.
-- [ ] **B10 — Books list and details** — @ElkhanAbbasov — branch: `feature/books-authors-crud`. Service, controller, and list/details views implemented; runtime verification and final display review remain pending.
-- [ ] **B11 — Create and edit books** — @ElkhanAbbasov — branch: `feature/books-authors-crud`. Forms include author and genre selections; controller validates selected records and removes duplicate genre IDs before saving. Database verification remains pending.
-- [ ] **B12 — Delete books** — @ElkhanAbbasov — branch: `feature/books-authors-crud`. Controller and confirmation view added; service removes book-genre assignments and the book. Runtime verification that authors/genres remain intact is pending.
-- [ ] **B08 — Authors CRUD** — @ElkhanAbbasov — branch: `feature/books-authors-crud`. Service, controller, and CRUD views implemented, including deletion protection for authors with books. Runtime database verification remains pending.
-- [ ] **B09 — Genres CRUD** — @ElkhanAbbasov — branch: `feature/genres-crud-pages`. Service and controller with list, details, create, edit, and delete views implemented, including validation messages and anti-forgery checks. Runtime database verification remains pending. Deleting a genre currently cascades to its BookGenre assignments.
-- [ ] **B07 — Validation** — @ElkhanAbbasov — branch: `feature/author-request`. Book and Genre request annotations merged in PR #8. Author request adds required first/last names with 3–25-character limits. Price range 0–100 and at least one genre are validated; positive page-count validation and form validation messages remain pending. Author response model added; service mapping and UI integration still pending.
-- [ ] **B06 — Database setup** — @ElkhanAbbasov — branch: `feature/database-context` — PR: #7. Context, SQLite connection, dependency injection, design-time factory, seed routine, and initial migration added; awaiting merge and runtime database verification. Local `DB.db` files are generated and excluded from Git.
-- [ ] **B01 — Book model** — @ElkhanAbbasov — branch: `feature/book-genre-models` — PR: #6. Diagram fields and navigation properties added; awaiting merge.
-- [ ] **B02 — Author model** — @ElkhanAbbasov — branch: `feature/book-genre-models` — PR: #6. Inherits `Record`; required first/last names with 25-character limits and `Books` navigation implemented; awaiting merge.
-- [ ] **B03 — Genre model** — @ElkhanAbbasov — branch: `feature/book-genre-models` — PR: #6. Required `Name` with a 25-character limit and `BookGenres` navigation added; awaiting merge.
-- [ ] **B04 — BookGenre model** — @ElkhanAbbasov — branch: `feature/book-genre-models`. Join entity and navigation properties added; composite key or equivalent uniqueness configuration still pending.
-- [ ] **B05 — Relationships** — @ElkhanAbbasov — branch: `feature/book-genre-models`. Book, Author, and Genre navigation added; EF Core configuration and database verification still pending.
-
-Move your task here using this format:
-
-```markdown
-- [ ] **Bxx — Task title** — @your-username — branch: `feature/task-name` — PR: #number
-```
+No tasks currently claimed. To claim remaining work, move its unchecked item here and add your GitHub username, a new branch name, and a PR link. Mark it done after merge and verification.
 
 ### Done
 
-- [x] Solution and project scaffold (`BookstoreMVC`, `APP`, and `CORE`).
-- [x] Assignment diagram included in the README.
-- [x] Collaboration workflow and coding-agent instructions documented.
-- [x] `main` protected with pull requests and owner-only merges.
+- [x] **B01 — Book model:** diagram fields and navigation properties implemented.
+- [x] **B02 — Author model:** identifier, first/last names, and books navigation implemented.
+- [x] **B03 — Genre model:** identifier, required name, and book-genre navigation implemented.
+- [x] **B04 — BookGenre entity:** book/genre foreign keys and navigation properties implemented; database uniqueness safeguard remains above.
+- [x] **B05 — Relationships:** author-to-books and book-to-genres relationships represented in entities and the initial migration.
+- [x] **B06 — Database setup:** SQLite connection, dependency injection, design-time context factory, initial migration, and seed routine implemented.
+- [x] **B07 — Existing validation:** required fields, string limits, price range 0–100, author/genre selection checks, and form validation messages implemented. Positive page-count validation remains above.
+- [x] **B08 — Authors CRUD:** service, controller, and list/details/create/edit/delete views implemented; manually checked by the owner.
+- [x] **B09 — Genres CRUD:** service, controller, and list/details/create/edit/delete views implemented; manually checked by the owner.
+- [x] **B10 — Books list and details:** service, controller, and views implemented; manually checked by the owner.
+- [x] **B11 — Create and edit books:** author selection, genre multiselect, validation, and save/update flow implemented; manually checked by the owner.
+- [x] **B12 — Delete books:** confirmation and service/controller deletion flow implemented; manually checked by the owner.
+- [x] **B13 — Navigation:** Genres, Authors, and Books links and destination controllers/views implemented.
+- [x] **B14 — CRUD and restart persistence verification:** @ElkhanAbbasov manually checked every CRUD flow and confirmed that saved data remains available after closing and reopening the application.
+- [x] **B15 — Setup documentation:** database initialization and run instructions provided below.
+- [x] Solution scaffold, assignment diagram, collaboration workflow, and coding-agent instructions included.
 
-Implementation tasks above are the team's starting checklist based on the Books diagram. Adjust them if the professor provides additional requirements.
+The remaining safeguards came from our planning checklist; confirm any additional submission requirements against the professor's instructions.
+
+## Run locally
+
+Prerequisites: the .NET 8 SDK and the EF Core 8 CLI tool. If `dotnet ef` is unavailable, install it once:
+
+```bash
+dotnet tool install --global dotnet-ef --version 8.0.34
+```
+
+From the repository root:
+
+```bash
+dotnet restore BookstoreMVC.sln
+dotnet build BookstoreMVC.sln
+cd BookstoreMVC
+dotnet ef database update --project ../APP --startup-project .
+dotnet run --launch-profile http
+```
+
+Open `http://localhost:5155`, then use **Genres**, **Authors**, and **Books** in the navigation. Create authors and genres before creating books.
+
+Run database initialization and the application from the `BookstoreMVC` web-project directory so both use the same relative `DB.db` path. Local SQLite databases are generated and ignored by Git; migrations are committed.
+
+Optional class demonstration: visiting `/SeedDb` replaces existing records with the sample data. Apply migrations before using it. Seeding is not required to start an empty database.
 
 ## Collaboration workflow
 
@@ -75,7 +93,7 @@ After your pull request is merged, update your local `main` and create a new bra
 Copy this prompt into your coding agent before assigning a task:
 
 ```text
-You are working in https://github.com/ElkhanAbbasov/dotNETBookStore.
+You are working in https://github.com/ElkhanAbbasov/.NETBookStore.
 
 Follow these rules for every implementation, bug fix, or documentation change:
 
