@@ -21,11 +21,15 @@
                     <ul class="navbar-nav flex-grow-1">
                         @* Application Links: *@
 
-                        <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-controller="Genres"
-                               asp-action="Index">Genres</a>
-                        </li>
+                        @* Only users in Admin role can see the Genres link. *@
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark"
+                                   asp-controller="Genres"
+                                   asp-action="Index">Genres</a>
+                            </li>
+                        }
 
                         <li class="nav-item">
                             <a class="nav-link text-dark"
