@@ -28,7 +28,7 @@ namespace BookstoreMVC.Controllers
         }
 
         // Set dropdown and multiple-selection data.
-        private void SetViewData(BookRequest? book = null)
+        private void SetViewData()
         {
             // Author dropdown: One-to-many relationship.
             ViewData["AuthorId"] = new SelectList(
@@ -38,16 +38,14 @@ namespace BookstoreMVC.Controllers
                     Name = a.FirstName + " " + a.LastName
                 }),
                 "Id",
-                "Name",
-                book?.AuthorId
+                "Name"
             );
 
             // Genre multiselect: Many-to-many relationship.
             ViewBag.GenreIds = new MultiSelectList(
                 _genreService.List(),
                 "Id",
-                "Name",
-                book?.GenreIds
+                "Name"
             );
         }
 
@@ -72,9 +70,6 @@ namespace BookstoreMVC.Controllers
         public IActionResult Details(int id)
         {
             var item = _bookService.Single(id);
-
-            if (item is null)
-                return NotFound();
 
             return View(item);
         }
@@ -112,8 +107,8 @@ namespace BookstoreMVC.Controllers
                     response.Message);
             }
 
-            // Restore dropdown selections if validation fails.
-            SetViewData(book);
+            // Load Authors and Genres again if validation fails.
+            SetViewData();
 
             return View(book);
         }
@@ -124,11 +119,8 @@ namespace BookstoreMVC.Controllers
         {
             var item = _bookService.Edit(id);
 
-            if (item is null)
-                return NotFound();
-
-            // Load selected Author and Genres.
-            SetViewData(item);
+            // Load Authors and Genres.
+            SetViewData();
 
             return View(item);
         }
@@ -157,8 +149,8 @@ namespace BookstoreMVC.Controllers
                     response.Message);
             }
 
-            // Restore dropdown selections if validation fails.
-            SetViewData(book);
+            // Load Authors and Genres again if validation fails.
+            SetViewData();
 
             return View(book);
         }
@@ -168,9 +160,6 @@ namespace BookstoreMVC.Controllers
         public IActionResult Delete(int id)
         {
             var item = _bookService.Single(id);
-
-            if (item is null)
-                return NotFound();
 
             return View(item);
         }

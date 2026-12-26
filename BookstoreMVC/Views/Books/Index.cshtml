@@ -89,7 +89,7 @@
 						        @Html.DisplayFor(modelItem => item.AuthorFullNameR)
 					        </td>
 					        <td class="text-end w-25">
-                                @if (User.Identity is not null && User.Identity.IsAuthenticated)
+                                @if (User.Identity.IsAuthenticated)
                                 {
                                     @* For favorite books session. *@
                                     <a asp-action="Add" asp-controller="BookSession"

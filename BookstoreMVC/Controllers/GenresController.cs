@@ -35,9 +35,6 @@ namespace BookstoreMVC.Controllers
         public IActionResult Details(int id)
         {
             var item = _genreService.Single(id);
-            if (item is null)
-                return NotFound();
-
             return View(item);
         }
 
@@ -72,9 +69,6 @@ namespace BookstoreMVC.Controllers
         public IActionResult Edit(int id)
         {
             var item = _genreService.Edit(id);
-            if (item is null)
-                return NotFound();
-
             return View(item);
         }
 
@@ -103,9 +97,6 @@ namespace BookstoreMVC.Controllers
         public IActionResult Delete(int id)
         {
             var item = _genreService.Single(id);
-            if (item is null)
-                return NotFound();
-
             return View(item);
         }
 
