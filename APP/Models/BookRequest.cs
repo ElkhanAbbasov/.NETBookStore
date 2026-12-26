@@ -21,7 +21,7 @@ namespace APP.Models
         public DateTime? PublishDate { get; set; }
 
         [Required(ErrorMessage = "{0} is required!")]
-        [Range(typeof(decimal), "0", "100", ErrorMessage = "{0} must be between {1} and {2}!")]
+        [Range(0.0, 100.0, ErrorMessage = "{0} must be between {1} and {2}!")]
         public decimal? Price { get; set; }
         public bool IsTopSeller { get; set; }
 
@@ -30,7 +30,6 @@ namespace APP.Models
         public int? AuthorId { get; set; }
 
         [Required(ErrorMessage = "At least one genre is required!")]
-        [MinLength(1, ErrorMessage = "At least one genre is required!")]
         [DisplayName("Genres")]
         public List<int> GenreIds { get; set; }
 
