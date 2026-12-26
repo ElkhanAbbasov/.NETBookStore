@@ -42,6 +42,15 @@
                                asp-controller="Books"
                                asp-action="Index">Books</a>
                         </li>
+
+                        @* For favorite books session. *@
+                        @if (User.Identity is not null && User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area=""
+                                   asp-controller="BookSession" asp-action="Index">Favorite Books</a>
+                            </li>
+                        }
                     </ul>
 
                     @* Authentication Links: *@
