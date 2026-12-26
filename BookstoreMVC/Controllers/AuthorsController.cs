@@ -1,4 +1,5 @@
 ﻿#nullable disable
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using CORE.Services;
@@ -8,6 +9,9 @@ using APP.Models;
 
 namespace BookstoreMVC.Controllers
 {
+    [Authorize]
+    // Only authenticated users can execute the actions of this controller
+    // unless another attribute is defined for the action.
     public class AuthorsController : Controller
     {
         // Service injections:
@@ -52,6 +56,7 @@ namespace BookstoreMVC.Controllers
         }
 
         // GET: Authors
+        [AllowAnonymous] // Everyone can execute this action.
         public IActionResult Index()
         {
             // Get collection service logic:
@@ -68,6 +73,7 @@ namespace BookstoreMVC.Controllers
         }
 
         // GET: Authors/Create
+        [Authorize(Roles = "Admin")] // Only users with role Admin can execute this action.
         public IActionResult Create()
         {
             SetViewData(); // set ViewData dictionary to carry extra data other than the model to the view
@@ -75,6 +81,7 @@ namespace BookstoreMVC.Controllers
         }
 
         // POST: Authors/Create
+        [Authorize(Roles = "Admin")] // Only users with role Admin can execute this action.
         [HttpPost, ValidateAntiForgeryToken]
         public IActionResult Create(AuthorRequest author)
         {
@@ -94,6 +101,7 @@ namespace BookstoreMVC.Controllers
         }
 
         // GET: Authors/Edit/5
+        [Authorize(Roles = "Admin")] // Only users with role Admin can execute this action.
         public IActionResult Edit(int id)
         {
             // Get item to edit service logic:
@@ -103,6 +111,7 @@ namespace BookstoreMVC.Controllers
         }
 
         // POST: Authors/Edit
+        [Authorize(Roles = "Admin")] // Only users with role Admin can execute this action.
         [HttpPost, ValidateAntiForgeryToken]
         public IActionResult Edit(AuthorRequest author)
         {
@@ -122,6 +131,7 @@ namespace BookstoreMVC.Controllers
         }
 
         // GET: Authors/Delete/5
+        [Authorize(Roles = "Admin")] // Only users with role Admin can execute this action.
         public IActionResult Delete(int id)
         {
             // Get item to delete service logic:
@@ -130,6 +140,7 @@ namespace BookstoreMVC.Controllers
         }
 
         // POST: Authors/Delete
+        [Authorize(Roles = "Admin")] // Only users with role Admin can execute this action.
         [HttpPost, ValidateAntiForgeryToken, ActionName("Delete")]
         public IActionResult DeleteConfirmed(int id)
         {
