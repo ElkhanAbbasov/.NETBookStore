@@ -48,21 +48,6 @@ namespace BookstoreMVC.Controllers
         }
 
         // Carry messages between actions.
-        private void ValidateSelections(BookRequest book)
-        {
-            if (book.AuthorId.HasValue &&
-                !_authorService.Query().Any(a => a.Id == book.AuthorId.Value))
-                ModelState.AddModelError(nameof(book.AuthorId), "Select an existing author.");
-
-            if (book.GenreIds is { Count: > 0 })
-            {
-                var genreIds = book.GenreIds.Distinct().ToList();
-                if (_genreService.Query().Count(g => genreIds.Contains(g.Id)) != genreIds.Count)
-                    ModelState.AddModelError(nameof(book.GenreIds), "Select existing genres.");
-                book.GenreIds = genreIds;
-            }
-        }
-
         private void SetTempData(
             string message,
             string key = "Message")
@@ -101,7 +86,6 @@ namespace BookstoreMVC.Controllers
         [HttpPost, ValidateAntiForgeryToken]
         public IActionResult Create(BookRequest book)
         {
-            ValidateSelections(book);
             if (ModelState.IsValid)
             {
                 // Insert Book.
@@ -145,7 +129,6 @@ namespace BookstoreMVC.Controllers
         [HttpPost, ValidateAntiForgeryToken]
         public IActionResult Edit(BookRequest book)
         {
-            ValidateSelections(book);
             if (ModelState.IsValid)
             {
                 // Update Book.
