@@ -4,18 +4,26 @@
 
 ## Books task board
 
-Our assignment is the **BOOKS** section of the diagram: `Book`, `Author`, `Genre`, and `BookGenre`. The professor handles the **USERS** section; the other diagram sections are outside our scope.
+Our assignment is the **BOOKS** section of the diagram: `Book`, `Author`, `Genre`, and `BookGenre`. The **USERS** entities (`User`, `Role`, `UserRole`, `Status`) are included only to support login and have no CRUD pages; the other diagram sections are outside our scope.
 
 The Books, Authors, and Genres CRUD flows are implemented and were manually checked by **@ElkhanAbbasov**, as reported on **November 28, 2026**. The checklist below separates that confirmation from remaining planned safeguards and checks. A successful build alone does not verify runtime behavior.
 
 ### To do
 
-- [ ] **B04 — BookGenre uniqueness safeguard:** the join entity works with its inherited `Id` primary key, but a unique constraint on `(BookId, GenreId)` is not configured. The Books controller already removes duplicate genre IDs from form submissions.
+- [ ] **B04 — BookGenre uniqueness safeguard:** the join entity works with its inherited `Id` primary key, but a unique constraint on `(BookId, GenreId)` is not configured.
 - [ ] **B07 — Page-count validation:** reject zero or negative `NumberOfPages` when supplied; the field is optional and currently has no positive-range annotation.
 
 ### In progress
 
-No tasks currently claimed. To claim remaining work, move its unchecked item here and add your GitHub username, a new branch name, and a PR link. Mark it done after merge and verification.
+Phase 2 (final phase), implemented and awaiting merge. Merge the pull requests in this order:
+
+- [ ] **P01 — Phase 1 feedback:** `ValidateSelections` removed from the Books controller (#20).
+- [ ] **P02 — Login tables:** user entities, `v2` migration, and seed users (#21).
+- [ ] **P03 — Authentication:** cookie login, register, and logout (#22).
+- [ ] **P04 — Authorization:** role rules for books, authors, and genres (#23).
+- [ ] **P05 — Session:** Favorite Books page (#24).
+
+To claim remaining work, move its unchecked item here and add your GitHub username, a new branch name, and a PR link. Mark it done after merge and verification.
 
 ### Done
 
@@ -56,11 +64,24 @@ dotnet ef database update --project ../APP --startup-project .
 dotnet run --launch-profile http
 ```
 
-Open `http://localhost:5155`, then use **Genres**, **Authors**, and **Books** in the navigation. Create authors and genres before creating books.
+Open `http://localhost:5155`, then use **Genres**, **Authors**, and **Books** in the navigation. Log in as `admin` to create authors and genres before creating books.
 
 Run database initialization and the application from the `BookstoreMVC` web-project directory so both use the same relative `DB.db` path. Local SQLite databases are generated and ignored by Git; migrations are committed.
 
-Optional class demonstration: visiting `/SeedDb` replaces existing records with the sample data. Apply migrations before using it. Seeding is not required to start an empty database.
+After applying the migrations, visit `/SeedDb` once. It creates the roles, statuses, and users that login and register need. **It also replaces all existing records with the sample data.**
+
+| User name | Password | Role |
+|---|---|---|
+| `admin` | `admin` | Admin |
+| `user` | `user` | User |
+
+## Access rules
+
+| Page | Everyone | Logged-in users | Admin |
+|---|---|---|---|
+| Books, Authors | List | List, details | All operations |
+| Genres | No access | No access | All operations |
+| Favorite Books (session) | No access | Own list | Own list |
 
 ## Collaboration workflow
 
