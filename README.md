@@ -15,15 +15,7 @@ The Books, Authors, and Genres CRUD flows are implemented and were manually chec
 
 ### In progress
 
-Phase 2 (final phase), implemented and awaiting merge. Merge the pull requests in this order:
-
-- [ ] **P01 — Phase 1 feedback:** `ValidateSelections` removed from the Books controller (#20).
-- [ ] **P02 — Login tables:** user entities, `v2` migration, and seed users (#21).
-- [ ] **P03 — Authentication:** cookie login, register, and logout (#22).
-- [ ] **P04 — Authorization:** role rules for books, authors, and genres (#23).
-- [ ] **P05 — Session:** Favorite Books page (#24).
-
-To claim remaining work, move its unchecked item here and add your GitHub username, a new branch name, and a PR link. Mark it done after merge and verification.
+No tasks currently claimed. To claim remaining work, move its unchecked item here and add your GitHub username, a new branch name, and a PR link. Mark it done after merge and verification.
 
 ### Done
 
@@ -42,6 +34,11 @@ To claim remaining work, move its unchecked item here and add your GitHub userna
 - [x] **B13 — Navigation:** Genres, Authors, and Books links and destination controllers/views implemented.
 - [x] **B14 — CRUD and restart persistence verification:** @ElkhanAbbasov manually checked every CRUD flow and confirmed that saved data remains available after closing and reopening the application.
 - [x] **B15 — Setup documentation:** database initialization and run instructions provided below.
+- [x] **P01 — Phase 1 feedback:** `ValidateSelections` removed from the Books controller (#20).
+- [x] **P02 — Login tables:** user entities, `v2` migration, and seed users (#21).
+- [x] **P03 — Authentication:** cookie login, register, and logout (#22).
+- [x] **P04 — Authorization:** role rules for books, authors, and genres (#23).
+- [x] **P05 — Session:** Favorite Books page (#24).
 - [x] Solution scaffold, assignment diagram, collaboration workflow, and coding-agent instructions included.
 
 The remaining safeguards came from our planning checklist; confirm any additional submission requirements against the professor's instructions.
