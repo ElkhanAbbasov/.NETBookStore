@@ -1,0 +1,69 @@
+﻿@model IEnumerable<BookSessionResponse>
+
+@{
+    ViewBag.Title = "Favorite Books";
+}
+
+<h1>@ViewBag.Title</h1>
+
+@if (TempData["Message"] is not null)
+{
+    <p class="bg-warning text-dark">
+        @TempData["Message"]
+    </p>
+}
+@if (Model.Any()) @* if (Model.Count() > 0) can also be written. *@
+{
+    <table class="table">
+        <tr>
+            <td colspan="4">
+                <a asp-action="Clear">Clear Favorite Books</a>
+            </td>
+        </tr>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PriceText)
+            </th>
+            <th></th>
+        </tr>
+        @for (int i = 0; i < Model.Count(); i++)
+        {
+            // Display all items except the last price summary item 
+            // which will be displayed separately below.
+            if (i < Model.Count() - 1)
+            {
+                var item = Model.ElementAt(i);
+                <tr>
+                    <td>
+                        @item.Name
+                    </td>
+                    <td>
+                        @item.PriceText
+                    </td>
+                    <td>
+                        <a asp-action="Remove" asp-route-bookId="@item.BookId">
+                            Remove from Favorite Books
+                        </a>
+                    </td>
+                </tr>
+            }
+        }
+        @{
+            // Display the last item which is the price summary.
+            var lastItem = Model.Last();
+            <tr>
+                <td colspan="3" class="bg-black text-white">
+                    @Html.Raw(lastItem.PriceText) 
+                    @* Since lastItem.PriceText contains HTML. *@
+                </td>
+            </tr>
+        }
+    </table>
+}
+else
+{
+    <p class="bg-success text-white">No favorite books.</p>
+}

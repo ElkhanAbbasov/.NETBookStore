@@ -1,10 +1,14 @@
 ﻿
 using APP.Models;
 using CORE.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BookstoreMVC.Controllers
 {
+    [Authorize(Roles = "Admin")]
+    // Only authenticated users with role Admin can execute all
+    // of the actions of this controller.
     public class GenresController : Controller
     {
         private readonly IService<GenreRequest, GenreResponse> _genreService;

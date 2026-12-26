@@ -21,11 +21,15 @@
                     <ul class="navbar-nav flex-grow-1">
                         @* Application Links: *@
 
-                        <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-controller="Genres"
-                               asp-action="Index">Genres</a>
-                        </li>
+                        @* Only users in Admin role can see the Genres link. *@
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark"
+                                   asp-controller="Genres"
+                                   asp-action="Index">Genres</a>
+                            </li>
+                        }
 
                         <li class="nav-item">
                             <a class="nav-link text-dark"
@@ -38,7 +42,44 @@
                                asp-controller="Books"
                                asp-action="Index">Books</a>
                         </li>
+
+                        @* For favorite books session. *@
+                        @if (User.Identity is not null && User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area=""
+                                   asp-controller="BookSession" asp-action="Index">Favorite Books</a>
+                            </li>
+                        }
                     </ul>
+
+                    @* Authentication Links: *@
+                    <div class="navbar-text">
+                        <ul class="navbar-nav me-auto">
+                            @* If user is authenticated (logged in) show user name and log out. *@
+                            @if (User.Identity is not null && User.Identity.IsAuthenticated)
+                            {
+                                <li class="nav-item">
+                                    <span class="nav-link text-dark">@User.Identity.Name</span>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area=""
+                                       asp-controller="Auth" asp-action="Logout">Logout</a>
+                                </li>
+                            }
+                            else @* If user is not authenticated show register and login. *@
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area=""
+                                       asp-controller="Auth" asp-action="Register">Register</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area=""
+                                       asp-controller="Auth" asp-action="Login">Login</a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
                 </div>
             </div>
         </nav>
