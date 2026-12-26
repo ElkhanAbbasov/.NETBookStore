@@ -91,6 +91,10 @@
 					        <td class="text-end w-25">
                                 @if (User.Identity is not null && User.Identity.IsAuthenticated)
                                 {
+                                    @* For favorite books session. *@
+                                    <a asp-action="Add" asp-controller="BookSession"
+                                       asp-route-bookId="@item.Id">Add to Favorite Books</a>
+                                    @:&nbsp;|&nbsp;
                                     <a asp-action="Details" asp-route-id="@item.Id">Details</a>
 
                                     if (User.IsInRole("Admin"))

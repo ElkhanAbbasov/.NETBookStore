@@ -4,6 +4,7 @@ using APP.Models;
 using APP.Services;
 using CORE.Authentication.Services;
 using CORE.Services;
+using CORE.Session.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
@@ -49,6 +50,19 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.SlidingExpiration = true;
     });
 
+// Session:
+// The session expires if there is no activity for 30 minutes.
+builder.Services.AddSession(config =>
+{
+    config.IdleTimeout = TimeSpan.FromMinutes(30);
+});
+
+// SessionService handles session management.
+builder.Services.AddScoped<SessionService>();
+
+// BookSessionService handles favorite books management in the session.
+builder.Services.AddScoped<BookSessionService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -68,6 +82,9 @@ app.UseRouting();
 app.UseAuthentication();
 
 app.UseAuthorization();
+
+// Enable session middleware.
+app.UseSession();
 
 app.MapControllerRoute(
     name: "default",
